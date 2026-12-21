@@ -1,0 +1,8 @@
+= Ipset =
+
+[http://ipset.netfilter.org/ IPSet] is an extension to allow packet classification based on sets. It is currently maintained and actively developed by the Netfilter coreteam developer Jozsef Kadlesick.
+
+== See also ==
+
+* [[Moving from iptables to nftables]]
+* [[Moving from ipset to nftables]]

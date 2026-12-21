@@ -1,0 +1,6 @@
+.. _routing_information:
+
+Routing information
+===================
+
+#. REDIRECT `Matching routing information <Matching_routing_information>`__

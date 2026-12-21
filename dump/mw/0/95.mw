@@ -1,0 +1,107 @@
+= News =
+
+__NOTOC__
+== Code Releases ==
+
+=== nft ===
+{| class="wikitable"
+|- style="vertical-align:bottom;"
+! style="text-align:left;" | Date
+! style="text-align:left;" | Source
+! style="text-align:left;" | Release Notes
+! style="text-align:left;" | Debian Pkg
+! style="text-align:left;" | Notes
+
+|- style="vertical-align:top;"
+| 2022-02-21
+| [https://www.netfilter.org/projects/nftables/downloads.html 1.0.2]
+| [https://marc.info/?l=netfilter&m=164546566103765&w=2 announcement]
+| [https://packages.debian.org/bookworm/nftables bookworm]
+|
+* [http://git.netfilter.org/nftables/log/?showmsg=1 newest commits]
+* [[List_of_updates_in_the_nft_command_line_tool|previous&nbsp;releases]]
+|}
+
+=== libnftnl ===
+{| class="wikitable"
+|- style="vertical-align:bottom;"
+! style="text-align:left;" | Date
+! style="text-align:left;" | Source
+! style="text-align:left;" | Release Notes
+! style="text-align:left;" | Debian Pkg
+! style="text-align:left;" | Notes
+
+|- style="vertical-align:top;"
+| 2021-11-18
+| [https://www.netfilter.org/projects/libnftnl/downloads.html 1.2.1]
+| [https://marc.info/?l=netfilter&m=163723236100842&w=2 announcement]
+| [https://packages.debian.org/sid/libnftnl11 sid]
+|
+* [http://git.netfilter.org/libnftnl/log/ newest commits]
+|}
+
+=== Linux kernel ===
+{| class="wikitable"
+|- style="vertical-align:bottom;"
+! style="text-align:left;" | Date
+! style="text-align:left;" | Source
+! style="text-align:left;" | Release Notes
+! style="text-align:left;" | Debian Pkg
+! style="text-align:left;" | Notes
+
+|- style="vertical-align:top;"
+| 2022-03-20
+| [https://www.kernel.org/ 5.17]
+| 
+* [https://lkml.org/lkml/2022/3/20/213 announcement]
+* [https://lwn.net/Articles/887679/ LWN.net]
+* [https://kernelnewbies.org/Linux_5.17 KernelNewbies]
+| [https://packages.debian.org/experimental/linux-image-amd64 experimental]
+|
+* [[List_of_updates_since_Linux_kernel_3.13|previous&nbsp;releases]]
+* Often, newest ''nft'' doesn't require newest kernel; check ''nft'' release notes.
+|}
+
+=== conntrack-tools ===
+{| class="wikitable"
+|- style="vertical-align:bottom;"
+! style="text-align:left;" | Date
+! style="text-align:left;" | Source
+! style="text-align:left;" | Release Notes
+! style="text-align:left;" | Debian Pkg
+! style="text-align:left;" | Notes
+
+|- style="vertical-align:top;"
+| 2020-04-01
+| [http://www.netfilter.org/projects/conntrack-tools/downloads.html 1.4.6]
+| [https://marc.info/?l=netfilter&m=158576302510982&w=2 announcement]
+| [https://packages.debian.org/bullseye/conntrack bullseye]
+|
+* [http://www.netfilter.org/projects/conntrack-tools/downloads.html previous&nbsp;releases]
+|}
+
+== [https://bugzilla.netfilter.org/buglist.cgi?bug_status=UNCONFIRMED&bug_status=NEW&bug_status=ASSIGNED&bug_status=REOPENED&bug_status=RESOLVED&bug_status=VERIFIED&bug_status=CLOSED&chfieldfrom=-90d&chfieldto=Now&component=iptables%20over%20nftable&component=kernel&component=nft&list_id=3971&product=nftables&query_format=advanced&resolution=--- Bug activity, past 90 days] ==
+
+== [https://www.spinics.net/lists/netfilter/ Latest discussion in netfilter mailing list] ==
+
+== [https://www.netfilter.org/news.html Netfilter news] ==
+
+== Wiki ==
+Notice [[Special:RecentChanges|''Recent&nbsp;changes'']] in the ''navigation'' panel at upper left. :-)
+
+== Independent media coverage ==
+
+{| class="wikitable"
+|- style="vertical-align:bottom;"
+! style="text-align:left;" | Date
+! style="text-align:left;" | Item
+
+|- style="vertical-align:top;"
+| 2022-03-28
+| [https://lwn.net/SubscriberLink/867185/31fb43f2f1ff4641/ Some nftables security vulnerabilities], Jonathan Corbet, LWN.net
+
+|- style="vertical-align:top;"
+| 2021-08-27
+| [https://lwn.net/Articles/889502/ Nftables reaches 1.0], Jonathan Corbet, LWN.net
+
+|}

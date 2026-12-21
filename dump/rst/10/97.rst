@@ -1,0 +1,4 @@
+Template:No
+===========
+
+{\| class="wikitable" \|- \|style="background:#F99;vertical-align:middle;text-align:;" class="table-no"\| \|}

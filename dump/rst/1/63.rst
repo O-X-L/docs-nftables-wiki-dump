@@ -1,0 +1,6 @@
+.. _talkflow_tables:
+
+Talk:Flow tables
+================
+
+#. REDIRECT `Talk:Meters <Talk:Meters>`__

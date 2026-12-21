@@ -1,0 +1,6 @@
+.. _nftables_and_iptables:
+
+Nftables and iptables
+=====================
+
+#. REDIRECT `Nftables and Iptables <Nftables_and_Iptables>`__

@@ -1,0 +1,873 @@
+.. _supported_features_compared_to_xtables:
+
+Supported features compared to xtables
+======================================
+
+Last update: Mar/2022
+
+This page tracks the list of supported and unsupported extensions with comments and suggestions.
+
+.. _unsupported_extensions:
+
+Unsupported extensions
+----------------------
+
+.. _matches_xt:
+
+matches: xt
+~~~~~~~~~~~
+
+bpf
+^^^
+
+-  consider native interface
+
+rateest
+^^^^^^^
+
+-  consider native interface
+
+string
+^^^^^^
+
+-  consider native interface
+
+u32
+^^^
+
+-  raw expressions?
+
+.. _targets_xt:
+
+targets: xt
+~~~~~~~~~~~
+
+CHECKSUM
+^^^^^^^^
+
+-  add nft_payload.
+-  To the day, the only use case for this was DHCP clients not working with partial checksums. That should be fixed nowadays.
+-  See https://lwn.net/Articles/396466/ and https://www.spinics.net/lists/kvm/msg37660.html
+-  See https://bugs.launchpad.net/ubuntu/+source/isc-dhcp/+bug/930962 and https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=832090
+
+CT
+^^
+
+-  nft_ct_target. Refer to `Matching_connection_tracking_stateful_metainformation <Matching_connection_tracking_stateful_metainformation>`__.
+
+IDLETIMER
+^^^^^^^^^
+
+-  consider native interface
+
+LED
+^^^
+
+-  consider native (need this?)
+
+.. _rateest_1:
+
+RATEEST
+^^^^^^^
+
+-  consider native interface
+
+.. _targets_ipv4:
+
+targets: ipv4
+~~~~~~~~~~~~~
+
+TTL
+^^^
+
+.. _targets_ipv6:
+
+targets: ipv6
+~~~~~~~~~~~~~
+
+NPT
+^^^
+
+-  consider native interface
+
+.. _targets_bridge:
+
+targets: bridge
+~~~~~~~~~~~~~~~
+
+arpreply
+^^^^^^^^
+
+-  consider native interface
+
+.. _targets_arp:
+
+targets: arp
+~~~~~~~~~~~~
+
+TODO
+
+.. _supported_extensions:
+
+Supported extensions
+--------------------
+
+(Links updated via `script <http://nwl.cc/~n0-1/update_nftables_wiki_xlate_links.sh>`__.)
+
+.. _matches_xt_1:
+
+matches: xt
+~~~~~~~~~~~
+
+addrtype
+^^^^^^^^
+
+-  nft_fib, starting with 4.10 kernel. Refer to `Matching routing information <Matching_routing_information>`__.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_addrtype.txlate>`__
+
+cgroup
+^^^^^^
+
+-  nft_meta. Refer to `Quick_reference-nftables_in_10_minutes#Meta <Quick_reference-nftables_in_10_minutes#Meta>`__.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_cgroup.txlate>`__
+
+[Awaits support for cgroup2]
+
+cluster
+^^^^^^^
+
+-  nft_hash
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_cluster.txlate>`__
+
+comment
+^^^^^^^
+
+-  Built-in support via NFTA_RULE_USERDATA, since 3.15 (Pablo Neira). Refer to `matching UDP/TCP headers in the same rule <Matching_packet_headers#Matching_UDP.2FTCP_headers_in_the_same_rule>`__.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_comment.txlate>`__
+
+connbytes
+^^^^^^^^^
+
+-  nft_ct, 4.5 kernel. Refer to `Meters <Meters>`__.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_connbytes.txlate>`__
+
+connlabel
+^^^^^^^^^
+
+-  nft_meta, since 3.16.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_connlabel.txlate>`__
+
+connlimit
+^^^^^^^^^
+
+-  consider native interface. Refer to `Meters <Meters>`__.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_connlimit.txlate>`__
+
+connmark
+^^^^^^^^
+
+-  nft_meta.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_connmark.txlate>`__
+
+conntrack
+^^^^^^^^^
+
+-  nft_ct.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_conntrack.txlate>`__
+
+cpu
+^^^
+
+-  nft_meta, since 3.18.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_cpu.txlate>`__
+
+dccp
+^^^^
+
+-  nft_payload.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_dccp.txlate>`__
+
+[Unsupported option : dccp-option]
+
+devgroup
+^^^^^^^^
+
+-  nft_meta, since 3.18.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_devgroup.txlate>`__
+
+dscp
+^^^^
+
+-  nft_payload.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_dscp.txlate>`__
+
+ecn
+^^^
+
+-  nft_payload.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_ecn.txlate>`__
+
+esp
+^^^
+
+-  nft_payload.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_esp.txlate>`__
+
+hashlimit
+^^^^^^^^^
+
+-  meter statement. Refer to `Meters <Meters>`__.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_hashlimit.txlate>`__
+
+helper
+^^^^^^
+
+-  nft_ct.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_helper.txlate>`__
+
+ipcomp
+^^^^^^
+
+-  nft_payload.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_ipcomp.txlate>`__
+
+[Unsupported option : compres]
+
+iprange
+^^^^^^^
+
+-  nft_payload, through native range support. To emulate iptables --ports you need two rules.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_iprange.txlate>`__
+
+ipvs
+^^^^
+
+-  consider native interface. Refer to `Load balancing <Load_balancing>`__.
+
+length
+^^^^^^
+
+-  nft_meta.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_length.txlate>`__
+
+limit
+^^^^^
+
+-  nft_limit. Refer to `Stateful objects <Stateful_objects>`__.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_limit.txlate>`__
+
+mac
+^^^
+
+-  nft_payload.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_mac.txlate>`__
+
+mark
+^^^^
+
+-  nft_meta.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_mark.txlate>`__
+
+multiport
+^^^^^^^^^
+
+-  nft_payload.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_multiport.txlate>`__
+
+nfacct
+^^^^^^
+
+-  consider native interface. Refer to `Stateful objects <Stateful_objects>`__.
+
+osf
+^^^
+
+-  consider native interface
+
+owner
+^^^^^
+
+-  nft_meta.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_owner.txlate>`__
+
+[Unsupported option : socket-exists]
+
+pkttype
+^^^^^^^
+
+-  nft_meta
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_pkttype.txlate>`__
+
+policy
+^^^^^^
+
+-  nft_xfrm, since 5.0
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_policy.txlate>`__
+
+recent
+^^^^^^
+
+-  consider native interface. Refer to `Sets <Sets>`__.
+
+sctp
+^^^^
+
+-  nft_payload
+-  nft_exthdr for --chunk-types
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_sctp.txlate>`__
+
+socket
+^^^^^^
+
+-  consider native interface
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_socket.txlate>`__
+
+statistic
+^^^^^^^^^
+
+-  nft_numgen. Refer to `Load balancing <Load_balancing>`__.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_statistic.txlate>`__
+
+set
+^^^
+
+-  Use native nf_tables set infrastructure.
+
+state
+^^^^^
+
+-  nft_ct
+
+tcp
+^^^
+
+-  nft_payload
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_tcp.txlate>`__
+
+tcpmss
+^^^^^^
+
+-  nft_exthdr, since 4.14
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_tcpmss.txlate>`__
+
+time
+^^^^
+
+-  nft_meta, since 5.4
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_time.txlate>`__
+
+udp
+^^^
+
+-  nft_payload
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_udp.txlate>`__
+
+.. _targets_xt_1:
+
+targets: xt
+~~~~~~~~~~~
+
+AUDIT
+^^^^^
+
+-  nft_log, since 4.18.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_AUDIT.txlate>`__
+
+CLASSIFY
+^^^^^^^^
+
+-  nft_meta, since 3.14.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_CLASSIFY.txlate>`__
+
+.. _connmark_1:
+
+CONNMARK
+^^^^^^^^
+
+-  nft_ct
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_CONNMARK.txlate>`__
+
+CONNSECMARK
+^^^^^^^^^^^
+
+-  nft_ct, since 4.20
+
+.. _dscp_1:
+
+DSCP
+^^^^
+
+-  nft_payload
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_DSCP.txlate>`__
+
+HL
+^^
+
+-  nft_payload
+
+HMARK
+^^^^^
+
+-  nft_meta + nft_hash.
+
+.. _mark_1:
+
+MARK
+^^^^
+
+-  nft_meta, since 3.14.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_MARK.txlate>`__
+
+NETMAP
+^^^^^^
+
+-  nft_nat, upcoming 5.8
+
+NFLOG
+^^^^^
+
+-  nft_log, since 3.17.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_NFLOG.txlate>`__
+
+NFQUEUE
+^^^^^^^
+
+-  nft_queue, since 3.14.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_NFQUEUE.txlate>`__
+
+SECMARK
+^^^^^^^
+
+-  nft_meta, since 4.20
+
+SYNPROXY
+^^^^^^^^
+
+-  nft_synproxy, since 5.3
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_SYNPROXY.txlate>`__
+
+TEE
+^^^
+
+-  nft_dup, since 4.3.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_TEE.txlate>`__
+
+TPROXY
+^^^^^^
+
+-  nft_tproxy, since 4.19
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_TPROXY.txlate>`__
+
+TRACE
+^^^^^
+
+-  nft_meta, since 3.14.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_TRACE.txlate>`__
+
+.. _tcpmss_1:
+
+TCPMSS
+^^^^^^
+
+-  nft_exthdr, since 4.14
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libxt_TCPMSS.txlate>`__
+
+TCPOPTSTRIP
+^^^^^^^^^^^
+
+-  nft_exthdr, since 5.18
+
+.. _matches_ipv4:
+
+matches: ipv4
+~~~~~~~~~~~~~
+
+ah
+^^
+
+-  nft_payload + nft_cmp
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libipt_ah.txlate>`__
+
+icmp
+^^^^
+
+-  nft_payload + nft_cmp.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libipt_icmp.txlate>`__
+
+[Unsupported codes: network-unreachable, host-unreachable, protocol-unreachable, port-unreachable, fragmentation-needed, source-route-failed, network-unknown, host-unknown, network-prohibited, host-prohibited, TOS-network-unreachable, TOS-host-unreachable, communication-prohibited, host-precedence-violation, precedence-cutoff, network-redirect, host-redirect, TOS-network-redirect, TOS-host-redirect, ttl-zero-during-transit, ttl-zero-during-reassembly, ip-header-bad and required-option-missing ]
+
+realm
+^^^^^
+
+-  nft_meta, through NFT_META_RTCLASSID.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libipt_realm.txlate>`__
+
+rp_filter
+^^^^^^^^^
+
+-  nft_fib, starting with 4.10 kernel
+
+.. _ttl_1:
+
+ttl
+^^^
+
+-  nft_payload
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libipt_ttl.txlate>`__
+
+.. _matches_ipv6:
+
+matches: ipv6
+~~~~~~~~~~~~~
+
+.. _rp_filter_1:
+
+rp_filter
+^^^^^^^^^
+
+-  nft_fib, starting with 4.10 kernel
+
+.. _ah_1:
+
+ah
+^^
+
+-  nft_payload + nft_cmp.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libip6t_ah.txlate>`__
+
+eui64
+^^^^^
+
+-  nft_payload + nft_cmp.
+
+frag
+^^^^
+
+-  nft_exthdr + nft_cmp.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libip6t_frag.txlate>`__
+
+hbh
+^^^
+
+-  nft_exthdr + nft_cmp.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libip6t_hbh.txlate>`__
+
+HBH options are not supported yet. [Unsupported option: --hbh-opts]
+
+.. _hl_1:
+
+hl
+^^
+
+-  nft_payload.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libip6t_hl.txlate>`__
+
+icmp6
+^^^^^
+
+-  nft_payload + nft_cmp.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libip6t_icmp6.txlate>`__
+
+[Unsupported icmpv6 codes: no-route, communication-prohibited, beyond-scope, address-unreachable, port-unreachable, failed-policy, reject-route, ttl-zero-during-transit, ttl-zero-during-reassembly, bad-header, unknown-header-type and unknown-option]
+
+ipv6header
+^^^^^^^^^^
+
+-  nft_exthdr + nft_cmp.
+
+mh
+^^
+
+-  nft_exthdr + nft_cmp.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libip6t_mh.txlate>`__
+
+[Needs bug fixation for option mh-type with range]
+
+rt
+^^
+
+-  nft_exthdr + nft_cmp
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libip6t_rt.txlate>`__
+
+[Unsupported options: --rt-0-res, --rt-0-addrs, --rt-0-not-strict]
+
+.. _targets_ipv4_1:
+
+targets: ipv4
+~~~~~~~~~~~~~
+
+.. _ecn_1:
+
+ECN
+^^^
+
+-  nft_payload
+
+DNAT
+^^^^
+
+-  nft_nat, since 3.13.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libipt_DNAT.txlate>`__
+
+LOG
+^^^
+
+-  nft_log, since 3.17.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libipt_LOG.txlate>`__
+
+[Unsupported options : log-tcp-sequence, log-tcp-options, log-ip-options, log-uid, log-macdecode]
+
+MASQUERADE
+^^^^^^^^^^
+
+-  nft_masq, since 3.18.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libipt_MASQUERADE.txlate>`__
+
+REDIRECT
+^^^^^^^^
+
+-  nft_redirect, since 3.19.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libipt_REDIRECT.txlate>`__
+
+REJECT
+^^^^^^
+
+-  nft_reject_ipv4, since 3.13.
+-  nft_reject_inet, since 3.14.
+-  nft_reject_bridge, since 3.18.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libipt_REJECT.txlate>`__
+
+SNAT
+^^^^
+
+-  nft_nat, since 3.13.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libipt_SNAT.txlate>`__
+
+.. _targets_ipv6_1:
+
+targets: ipv6
+~~~~~~~~~~~~~
+
+.. _dnat_1:
+
+DNAT
+^^^^
+
+-  nft_nat, since 3.13.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libip6t_DNAT.txlate>`__
+
+.. _log_1:
+
+LOG
+^^^
+
+-  nft_log, since 3.17.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libip6t_LOG.txlate>`__
+
+[Unsupported options : log-tcp-sequence, log-tcp-options, log-ip-options, log-uid, log-macdecode]
+
+.. _masquerade_1:
+
+MASQUERADE
+^^^^^^^^^^
+
+-  nft_masq, since 3.18.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libip6t_MASQUERADE.txlate>`__
+
+.. _redirect_1:
+
+REDIRECT
+^^^^^^^^
+
+-  nft_redirect, since 3.19.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libip6t_REDIRECT.txlate>`__
+
+.. _reject_1:
+
+REJECT
+^^^^^^
+
+-  nft_reject_ipv6, since 3.14.
+-  nft_reject_inet, since 3.14.
+-  nft_reject_bridge, since 3.18.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libip6t_REJECT.txlate>`__
+
+.. _snat_1:
+
+SNAT
+^^^^
+
+-  nft_nat, since 3.13.
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libip6t_SNAT.txlate>`__
+
+.. _matches_bridge:
+
+matches: bridge
+~~~~~~~~~~~~~~~
+
+802.3
+^^^^^
+
+-  nft_payload
+
+among
+^^^^^
+
+-  sets
+
+arp
+^^^
+
+-  nft_payload
+
+ip
+^^
+
+-  nft_payload
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libebt_ip.txlate>`__
+
+ip6
+^^^
+
+-  nft_payload
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libebt_ip6.txlate>`__
+
+.. _limit_1:
+
+limit
+^^^^^
+
+-  nft_limit
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libebt_limit.txlate>`__
+
+.. _mark_2:
+
+mark
+^^^^
+
+-  nft_mark
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libebt_mark_m.txlate>`__
+
+.. _pkttype_1:
+
+pkttype
+^^^^^^^
+
+-  nft_meta
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libebt_pkttype.txlate>`__
+
+stp
+^^^
+
+-  nft_payload
+
+vlan
+^^^^
+
+-  nft_payload
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libebt_vlan.txlate>`__
+
+.. _targets_bridge_1:
+
+targets: bridge
+~~~~~~~~~~~~~~~
+
+.. _dnat_2:
+
+dnat
+^^^^
+
+-  nft_payload
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libebt_dnat.txlate>`__
+
+.. _snat_2:
+
+snat
+^^^^
+
+-  nft_payload
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libebt_snat.txlate>`__
+
+.. _redirect_2:
+
+redirect
+^^^^^^^^
+
+-  nft_payload + nft_meta (pkttype set unicast)
+
+.. _mark_3:
+
+mark
+^^^^
+
+-  nft_mark
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libebt_mark.txlate>`__
+
+.. _watchers_bridge:
+
+watchers: bridge
+~~~~~~~~~~~~~~~~
+
+.. _log_2:
+
+log
+^^^
+
+-  nft_log
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libebt_log.txlate>`__
+
+.. _nflog_1:
+
+nflog
+^^^^^
+
+-  nft_log
+-  `Examples from iptables-translate testsuite <https://git.netfilter.org/iptables/tree/extensions/libebt_nflog.txlate>`__
+
+.. _deprecated_extensions:
+
+Deprecated extensions
+---------------------
+
+matches
+~~~~~~~
+
+physdev
+^^^^^^^
+
+-  br_netfilter aims to be deprecated by nftables.
+
+quota
+^^^^^
+
+-  nfacct already provides quota support.
+
+tos
+^^^
+
+-  deprecated by dscp
+
+targets
+~~~~~~~
+
+CLUSTERIP
+^^^^^^^^^
+
+-  deprecated by cluster match.
+
+.. _tos_1:
+
+TOS
+^^^
+
+-  deprecated by DSCP
+
+.. _targets_ipv4_2:
+
+targets: ipv4
+~~~~~~~~~~~~~
+
+ULOG
+^^^^
+
+-  Removed from tree since 3.17.

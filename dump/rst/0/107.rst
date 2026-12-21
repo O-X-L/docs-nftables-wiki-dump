@@ -1,0 +1,58 @@
+Secmark
+=======
+
+*secmark* objects add netfilter `SECMARK <https://selinuxproject.org/page/NB_Networking#SECMARK>`__ labels to a ruleset, for use with `SELinux <https://github.com/SELinuxProject>`__ or other `Linux Security Modules <https://en.wikipedia.org/wiki/Linux_Security_Modules>`__. At least `Linux kernel 4.20 <https://kernelnewbies.org/Linux_4.20>`__ and `nftables 0.9.3 <https://marc.info/?l=netfilter&m=157532146917292&w=2>`__ are required for *secmark* object support.
+
+.. _using_secmark_in_rules:
+
+Using *secmark* in rules
+========================
+
+The following ruleset defines an *sshtag* *secmark* object and uses it to set SECMARK on packets to port tcp/22 (ssh):
+
+::
+
+   table inet secmark_rule_demo {
+
+       secmark sshtag { "system_u:object_r:ssh_server_packet_t:s0" }
+
+       chain IN {
+           type filter hook input priority filter;
+
+           tcp dport 22 meta secmark set "sshtag"
+       }
+   }
+
+.. _using_secmark_in_maps:
+
+Using *secmark* in maps
+=======================
+
+You can also use *secmark* in maps:
+
+::
+
+   table inet secmark_map_demo {
+
+       secmark sshtag { "system_u:object_r:ssh_server_packet_t:s0" }
+
+       map secmapping {
+           type inet_service : secmark
+           elements = {
+               22 : "sshtag",
+           }
+       }
+
+       chain IN {
+           type filter hook input priority filter;
+
+           meta secmark set tcp dport map @secmapping
+       }
+   }
+
+.. _see_also:
+
+See Also
+========
+
+-  `secmark.nft <http://git.netfilter.org/nftables/tree/files/examples/secmark.nft>`__ example distributed with nftables source

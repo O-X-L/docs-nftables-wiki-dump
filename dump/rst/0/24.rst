@@ -1,0 +1,71 @@
+.. _configuring_tables:
+
+Configuring tables
+==================
+
+Tables are the top-level containers within an nftables ruleset; they hold `chains <Configuring_chains>`__, `sets <Sets>`__, `maps <Maps>`__, `flowtables <Flowtables>`__, and `stateful objects <Stateful_objects>`__.
+
+Each table belongs to exactly one `family <Nftables_families>`__. So your ruleset requires at least one table for each family you want to filter.
+
+Following are some basic operations and commands for configuring tables:
+
+.. _adding_tables:
+
+Adding tables
+=============
+
+.. code:: bash
+
+   % nft add table ip filter
+
+.. _showlist_tables:
+
+Show/List tables
+================
+
+.. code:: bash
+
+   % nft list tables
+
+.. _deleting_tables:
+
+Deleting tables
+===============
+
+.. code:: bash
+
+   % nft delete table ip foo
+
+**Troubleshooting**: Since Linux kernel 3.18, you can delete a table and its contents with this command. Earlier kernels require you to flush the table's contents first, otherwise you hit an error:
+
+.. code:: bash
+
+   % nft delete table filter
+   <cmdline>:1:1-19: Error: Could not delete table: Device or resource busy
+   delete table filter
+   ^^^^^^^^^^^^^^^^^^^
+
+.. _flushing_tables:
+
+Flushing tables
+===============
+
+You can delete all the rules that belong to this table with the following command:
+
+.. code:: bash
+
+   % nft flush table ip filter
+
+This removes the rules *for every chain* that you register in that table.
+
+**Note:** *nft flush table ip filter* will not flush **Sets** defined within that table, and will cause an error if the table to be flushed does not exist and you're using Linux <4.9.0, which you can overcome by flushing the ruleset.
+
+.. _see_also:
+
+See also
+========
+
+More valuable information:
+
+-  `Configuring chains <Configuring_chains>`__
+-  `Operations at ruleset level <Operations_at_ruleset_level>`__

@@ -1,0 +1,72 @@
+= Simple ruleset for a workstation =
+
+A very simple set of rules that allows you to initiate communications from your workstation to the Internet but restricts any communication initiation to your workstation (that was not initiated by you).
+
+You can load this file with nft -f.
+
+= fw.basic =
+
+For IPv4 only workstation.
+
+<syntaxhighlight lang="bash">
+flush ruleset
+
+table ip filter {
+     chain input {
+          type filter hook input priority 0; policy drop;
+
+          # accept traffic originated from us
+          ct state established,related accept
+
+          # accept any localhost traffic
+          iif lo accept
+     }
+}
+</syntaxhighlight>
+
+= fw6.basic =
+
+For IPv6 only workstation.
+
+<syntaxhighlight lang="bash">
+flush ruleset
+
+table ip6 filter {
+        chain input {
+                 type filter hook input priority 0; policy drop;
+
+                 # accept any localhost traffic
+                 iif lo accept
+
+                 # accept traffic originated from us
+                 ct state established,related accept
+
+                 # accept neighbour discovery otherwise connectivity breaks
+                 icmpv6 type { nd-neighbor-solicit, nd-router-advert, nd-neighbor-advert } accept
+        }
+}
+</syntaxhighlight>
+
+= fw.inet.basic =
+
+For dual-stack IPv4/IPv6 workstation.
+
+<syntaxhighlight lang="bash">
+flush ruleset
+
+table inet filter {
+        chain input {
+                 type filter hook input priority 0; policy drop;
+
+                 # accept any localhost traffic
+                 iif lo accept
+
+                 # accept traffic originated from us
+                 ct state established,related accept
+
+                 # accept neighbour discovery otherwise IPv6 connectivity breaks
+                 icmpv6 type { nd-neighbor-solicit, nd-router-advert, nd-neighbor-advert } accept
+
+        }
+}
+</syntaxhighlight>

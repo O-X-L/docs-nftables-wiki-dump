@@ -1,0 +1,114 @@
+Synproxy
+========
+
+A netfilter synproxy intercepts new TCP connections and handles the initial 3-way handshake using syncookies instead of `conntrack <Connection_Tracking_System>`__ to establish the connection. Running synproxy on a listening server port thus prevents a `SYN flood <https://en.wikipedia.org/wiki/SYN_flood>`__ attack on that port from consuming limited conntrack resources.
+
+Using synproxy requires disabling the conntrack loose tracking option:
+
+::
+
+   % echo 0 > /proc/sys/net/netfilter/nf_conntrack_tcp_loose
+
+With this setting the final handshake ACK from the remote host will be marked INVALID and won't create a new conntrack entry. In our accept rule for such connections we explicitly accept these "INVALID" packets and pass them along to our listening service (see examples below).
+
+Also, because synproxy relies on syncookies and tcp timestamps, ensure these are enabled:
+
+::
+
+   % echo 1 > /proc/sys/net/ipv4/tcp_syncookies
+   % echo 1 > /proc/sys/net/ipv4/tcp_timestamps
+
+You may also want to increase conntrack resources:
+
+-  /sys/module/nf_conntrack/parameters/hashsize
+-  /proc/sys/net/netfilter/nf_conntrack_max
+
+.. _anonymous_synproxy:
+
+Anonymous *synproxy*
+====================
+
+An anonymous synproxy exists in the context of the single rule to which it is attached. The following ruleset configures an anonymous synproxy for port tcp/8888:
+
+::
+
+   table ip anon_synproxy_demo {
+
+       chain PRE {
+           type filter hook prerouting priority raw; policy accept;
+
+           tcp dport 8888 tcp flags syn notrack
+       }
+
+       chain IN {
+           type filter hook input priority filter; policy accept;
+
+           tcp dport 8888 ct state invalid,untracked synproxy mss 1460 wscale 7 timestamp sack-perm
+           ct state invalid drop
+       }
+   }
+
++-----------------------+
+| *synproxy* parameters |
++=======================+
+| Parameter             |
++-----------------------+
+| *mss*                 |
++-----------------------+
+| *wscale*              |
++-----------------------+
+| *timestamp*           |
++-----------------------+
+| *sack-perm*           |
++-----------------------+
+
+The synproxy *mss* (maximum segment size) and *wscale* (window scale) settings must match those of your backend server. Synproxy does not attempt to determine these settings; you must find them using tcpdump as demonstrated in the `nft manpage <https://www.netfilter.org/projects/nftables/manpage.html>`__ in *Example ruleset for synproxy statement*.
+
+Support for anonymous *synproxy* was added in `nftables 0.9.2 <https://marc.info/?l=netfilter&m=156621590113089&w=2>`__.
+
+.. _named_synproxy:
+
+Named *synproxy*
+================
+
+::
+
+   table ip foo {
+
+       synproxy https-synproxy {
+           mss 1460
+           wscale 7
+           timestamp sack-perm
+       }
+
+       synproxy other-synproxy {
+           mss 1460
+           wscale 5
+       }
+
+       chain pre {
+           type filter hook prerouting priority raw; policy accept;
+
+           tcp dport 8888 tcp flags syn notrack
+       }
+
+       chain bar {
+           type filter hook forward priority filter; policy accept;
+
+           ct state invalid,untracked synproxy name ip saddr map {
+               192.168.1.0/24 : "https-synproxy", 
+               192.168.2.0/24 : "other-synproxy",
+           }
+       }
+   }
+
+Support for using *synproxy* named objects was added in `nftables 0.9.3 <https://marc.info/?l=netfilter&m=157532146917292&w=2>`__.
+
+.. _see_also:
+
+See also
+========
+
+-  `nft manpage <https://www.netfilter.org/projects/nftables/manpage.html>`__ Example ruleset for synproxy statement
+-  `2013 patchset announcement with detailed description of synproxy operation <https://lwn.net/Articles/563151/>`__
+-  `DDoS Protection Using Synproxy <https://www.dbsysnet.com/homemade-ddos-protection-using-iptables-synproxy/>`__, uses iptables but synproxy operation is the same using nftables

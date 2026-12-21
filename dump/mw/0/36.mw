@@ -1,0 +1,25 @@
+= Duplicating packets =
+
+Since Linux kernel 4.3, you can duplicate packets to another IPv4 or IPv6 destination address. You may want to use this feature to copy selected traffic from the local system to a remote host for further inspection.
+
+The following rule duplicates all traffic to 172.20.0.2:
+
+<source lang="bash">
+% nft add rule mangle prerouting dup to 172.20.0.2
+</source>
+
+You can also force the dup statement to use a given device to route traffic from:
+
+<source lang="bash">
+% nft add rule mangle prerouting dup to 172.20.0.2 device eth1
+</source>
+
+The above rule specifies that the duplicated packets must leave the system via interface ''eth1''. Your system must have a route to reach 172.20.0.2 via eth1 for this to work.
+
+You can also combine the dup statement with [[maps]]. For example:
+
+<source lang="bash">
+% nft add rule mangle prerouting dup to ip saddr map { 192.168.0.1 : 172.20.0.2, 192.168.0.1 : 172.20.0.3 }
+</source>
+
+This rule send duplicated packets to different remote hosts, depending on the source IPv4 address.

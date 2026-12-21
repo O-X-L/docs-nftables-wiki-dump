@@ -1,0 +1,6 @@
+.. _stateful_objects_usage:
+
+Stateful objects usage
+======================
+
+#. REDIRECT `Stateful objects <Stateful_objects>`__

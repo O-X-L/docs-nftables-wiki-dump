@@ -1,0 +1,289 @@
+.. _list_of_updates_since_linux_kernel_3.13:
+
+List of updates since Linux kernel 3.13
+=======================================
+
+A listing of the development progress on the kernel side. See also `List of updates in the nft command line tool <List_of_updates_in_the_nft_command_line_tool>`__.
+
+6.9
+---
+
+-  support for "persist" flag for tables
+
+.. _section_1:
+
+6.5
+---
+
+-  Allow using a map in a set lookup expression (discarding the value)
+
+.. _section_2:
+
+6.3
+---
+
+-  Support for 'nft destroy'
+
+.. _section_3:
+
+6.2
+---
+
+-  Support for inner header matching, such as "udp dport 6081 geneve ip saddr 10.141.11.2"
+
+.. _section_4:
+
+5.17
+----
+
+-  fwd command in egress hook
+
+.. _section_5:
+
+5.16
+----
+
+-  netdev egress hook
+-  meta iiftype, meta oiftype
+
+.. _section_6:
+
+5.12
+----
+
+-  support for "owner" flag for tables
+
+.. _section_7:
+
+5.11
+----
+
+-  multiple expression support for sets (e.g., so a set can have both a limit and a counter)
+
+.. _section_8:
+
+5.10
+----
+
+-  Support for ingress hook in inet family
+-  Support for comments on tables, chains, sets, maps, stateful objects, etc.
+
+.. _section_9:
+
+5.9
+---
+
+-  Trying to add a object when a "conflicting" object exists (e.g., base chain with same name but different hook, map element with same key but different value) now returns EEXIST; in older kernels it returned EBUSY.
+
+.. _section_10:
+
+5.7
+---
+
+-  Support for stateful expressions (e.g. counters) on set elements
+
+.. _section_11:
+
+5.6
+---
+
+-  Support for ranges (intervals) in `concatenations <concatenations>`__
+
+.. _section_12:
+
+5.4
+---
+
+-  meta time / hour / day
+-  delete set elements from packet path
+
+.. _section_13:
+
+5.3
+---
+
+-  `conntrack support for the bridge family <Bridge_filtering#Stateful_filtering>`__
+-  th expression for `matching UDP/TCP headers in the same rule <Matching_packet_headers#Matching_UDP.2FTCP_headers_in_the_same_rule>`__
+-  `synproxy <synproxy>`__ statement
+
+.. _section_14:
+
+5.2
+---
+
+-  Support for NAT in inet family
+
+.. _section_15:
+
+5.0
+---
+
+-  ipsec / xfrm expressions
+
+.. _section_16:
+
+4.20
+----
+
+-  `secmark <secmark>`__ support
+
+.. _section_17:
+
+4.19
+----
+
+-  tproxy statement
+
+.. _section_18:
+
+4.18
+----
+
+-  nftables NAT is no longer incompatible with iptables NAT
+-  `connlimits <connlimits>`__ (but buggy until 4.19.10!)
+-  `ct count <Meters#Doing_connlimit_with_nft>`__
+-  log level audit
+
+.. _section_19:
+
+4.16
+----
+
+-  flowtable support
+
+.. _section_20:
+
+4.15
+----
+
+-  Fetch single elements of a set (i.e, nft get element)
+
+.. _section_21:
+
+4.14
+----
+
+-  PMTU calculation / MSS clamping (`tcp option maxseg size set rt mtu <Mangling_packet_headers#Mangling_TCP_options>`__)
+
+.. _section_22:
+
+4.12
+----
+
+-  `ct helper set <Setting_packet_connection_tracking_metainformation#ct_helper_set_-_Assign_conntrack_helper>`__
+
+.. _section_23:
+
+4.10
+----
+
+-  notrack support
+-  `stateful objects <stateful_objects>`__
+-  nexthop and fib, for `matching routing information <matching_routing_information>`__
+-  improved `packet mangling <Mangling_packet_headers>`__ support
+
+.. _section_24:
+
+4.6
+---
+
+-  `Ruleset debug/tracing <Ruleset_debug/tracing>`__
+
+.. _section_25:
+
+4.5
+---
+
+-  `Meters <Meters>`__
+
+.. _section_26:
+
+4.3
+---
+
+-  Enhancements for the limit expression, support for ratelimit bytes/time unit.
+-  Dup expression (equivalent to the *TEE* target in iptables) for IPv4 and IPv6.
+-  VLAN header matching support when NIC support offloads.
+
+.. _section_27:
+
+4.2
+---
+
+-  New 'netdev' family for filtering from ingress.
+-  Context to x_tables extensions to know if they run from nft_compat.
+
+.. _section_28:
+
+4.1
+---
+
+Major updates in the generic set infrastructure:
+
+-  `Concatenations <Concatenations>`__.
+-  Timeout per set elements.
+-  Comments per set elements.
+-  Dynamic set instantiation.
+
+.. _section_29:
+
+4.0
+---
+
+-  Mostly fixes.
+
+.. _section_30:
+
+3.19
+----
+
+-  redirect support.
+
+.. _section_31:
+
+3.18
+----
+
+-  masquerading support.
+-  meta cpu, devgroup matching.
+-  reject bridge support.
+-  destroy table and its content, ie. *nft flush ruleset*.
+
+.. _section_32:
+
+3.17
+----
+
+-  log and nflog support for ip, ip6, arp and bridge families.
+
+.. _section_33:
+
+3.16
+----
+
+-  connlabel support.
+
+.. _section_34:
+
+3.15
+----
+
+-  Comments per rule support.
+-  IPv4 reject support.
+
+.. _section_35:
+
+3.14
+----
+
+-  set packet mark support.
+-  nfqueue support (only for ip and ip6 families).
+-  rule tracing support.
+-  IPv6 and inet reject support.
+
+.. _section_36:
+
+3.13
+----
+
+-  nf_tables merged mainstream.

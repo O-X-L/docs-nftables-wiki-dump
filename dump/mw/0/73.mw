@@ -1,0 +1,12 @@
+= Portal:DeveloperDocs =
+
+<center>
+https://netfilter.org/images/netfilter-logo2.png
+</center>
+
+Welcome to the developer documentation portal. You can find here useful information for netfilter/nftables developers and other documentation related to how we contribute together in this community-based community-driven project.
+
+For new contributors, we recommend you read the different subpages to get a sense on the project workflow and how the development happens.
+
+== Subpages ==
+{{Special:Prefixindex|prefix=Portal:DeveloperDocs/|hideredirects=1|stripprefix=1}}

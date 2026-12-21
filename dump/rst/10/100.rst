@@ -1,0 +1,4 @@
+Template:Partial
+================
+
+{\| class="wikitable" \|- \|style="background:#FFB;vertical-align:middle;text-align:; " class="table-partial"\| \|}

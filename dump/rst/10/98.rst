@@ -1,0 +1,4 @@
+Template:Rh
+===========
+
+{\| class="wikitable" \|- \|style="background: #ececec; color: black; font-weight: bold; vertical-align: middle; text-align: ; " class="table-rh" \|}

@@ -1,0 +1,170 @@
+= Portal:DeveloperDocs/set internals =
+
+'''Disclaimer! This page is incomplete and likely to contain mistakes. Please make corrections directly, and/or send them to netfilter list. Thanks!'''
+
+The nftables generalized set infrastructure includes multiple set implementations. The implementation chosen for a given set depends on required set features and operations, and on estimated element lookup time and set memory requirements.
+
+== Available nft_set_types ==
+{| class="wikitable sortable"
+
+|-
+! rowspan="2" | ''nft_set_type''
+! rowspan="2" | ''nft_set_types[]'' order
+! colspan="2" | ''nft_set_estimate NFT_SET_CLASS_[order]''
+! rowspan="2" | # Concatenated fields
+! rowspan="2" | # ''klen'' restrictions
+! rowspan="2" | Must specify size
+! rowspan="2" | ''NFT_SET_INTERVAL''
+! rowspan="2" | ''NFT_SET_MAP''
+! rowspan="2" | ''NFT_SET_TIMEOUT''
+! rowspan="2" | ''NFT_SET_OBJECT''
+! rowspan="2" | ''NFT_SET_EVAL''
+! rowspan="2" | Expression support
+! rowspan="2" | Notes
+
+|-
+! ''.lookup''
+! ''.space''
+
+|-
+! {{rh}} | ''nft_set_hash_fast_type''
+| 0
+| ''O_1''
+| ''O_N''
+| 
+| {{partial|!&#61;&nbsp;4}}
+| {{no|Yes}}
+| {{no}}
+| {{yes}}
+| {{no}}
+| {{yes}}
+| {{no}}
+| {{yes}}
+| 
+
+|-
+! {{rh}} | ''nft_set_hash_type''
+| 1
+| ''O_1''
+| ''O_N''
+| 
+| {{partial|!&#61;&nbsp;4}}
+| {{no|Yes}}
+| {{no}}
+| {{yes}}
+| {{no}}
+| {{yes}}
+| {{no}}
+| {{yes}}
+| 
+
+|-
+! {{rh}} | ''nft_set_rhash_type''
+| 2
+| ''O_1''
+| ''O_N''
+| 
+| {{yes|<&#61;&nbsp;255}}
+| {{partial|If eval path updates}}
+| {{no}}
+| {{yes}}
+| {{yes}}
+| {{yes}}
+| {{yes}}
+| {{yes}}
+| 
+
+|-
+! {{rh}} | ''nft_set_bitmap_type''
+| 3
+| ''O_1''
+| ''O_1''
+| 
+| {{no|<&#61;&nbsp;2}}
+| {{yes|No}}
+| {{no}}
+| {{no}}
+| {{no}}
+| {{no}}
+| {{no}}
+| {{no}}
+| 
+
+|-
+! {{rh}} | ''nft_set_rbtree_type''
+| 4
+| ''O_LOG_N''
+| ''O_N''
+| {{partial|<&#61;&nbsp;1}}
+| {{yes|<&#61;&nbsp;255}}
+| {{yes|No}}
+| {{yes}}
+| {{yes}}
+| {{yes}}
+| {{yes}}
+| {{no}}
+| {{yes}}
+|
+
+|-
+! {{rh}} | ''nft_set_pipapo_avx2_type''
+| 5
+| ''O_LOG_N''
+| ''O_N''
+| {{yes|>&#61;&nbsp;2}}
+| {{yes|<&#61;&nbsp;255}}
+| {{yes|No}}
+| {{partial|Mandatory}}
+| {{yes}}
+| {{yes}}
+| {{yes}}
+| {{no}}
+| {{yes}}
+| 
+
+|-
+! {{rh}} | ''nft_set_pipapo_type''
+| 6
+| ''O_LOG_N''
+| ''O_N''
+| {{yes|>&#61;&nbsp;2}}
+| {{yes|<&#61;&nbsp;255}}
+| {{yes|No}}
+| {{partial|Mandatory}}
+| {{yes}}
+| {{yes}}
+| {{yes}}
+| {{no}}
+| {{yes}}
+| 
+
+|}
+
+* ''klen'' is key length in bytes.
+* ''nft_set_estimate'' ''.lookup'' and ''.space'' are in terms of enum ''nft_set_class'', defined in [https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/include/net/netfilter/nf_tables.h nf_tables.h]:
+<source>
+enum nft_set_class {
+	NFT_SET_CLASS_O_1,
+	NFT_SET_CLASS_O_LOG_N,
+	NFT_SET_CLASS_O_N,
+};
+</source>
+* ''nft_select_set_ops()'' in [https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/net/netfilter/nf_tables_api.c nf_tables_api.c:] chooses which ''nft_set_type'' to use. For sets with default ''performance'' policy it chooses lower ''.lookup''; for sets with ''memory'' policy it chooses lower ''.space''.
+* When choosing between two nft_set_types with the same ''.lookup'' and ''.space'', ''nft_select_set_ops()'' chooses the type that appears first in ''nft_set_types[]''.
+
+== Hash implementations ==
+* [https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/net/netfilter/nft_set_hash.c nft_set_hash.c]
+* [https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/include/linux/jhash.h jhash.h]
+* [https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/include/linux/rhashtable-types.h rhashtable-types.h]
+* [https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/include/linux/rhashtable.h rhashtable.h]
+
+== Bitmap implementation ==
+[https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/net/netfilter/nft_set_bitmap.c nft_set_bitmap.c] - '''contains good documentation'''
+
+== [https://en.wikipedia.org/wiki/Red%E2%80%93black_tree Red-black tree] implementation ==
+[https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/net/netfilter/nft_set_rbtree.c nft_set_rbtree.c]
+
+== PIPAPO implementations ==
+* [https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/net/netfilter/nft_set_pipapo.c nft_set_pipapo.c] - '''contains excellent documentation'''
+* [https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/net/netfilter/nft_set_pipapo_avx2.c nft_set_pipapo_avx2.c]
+PIPAPO is loosely inspired by the [https://www.cse.usf.edu/~ligatti/projects/grouper/ Grouper] network packet classification algorithm.

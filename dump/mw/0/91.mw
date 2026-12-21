@@ -1,0 +1,17 @@
+= Further documentation =
+
+
+The [https://www.netfilter.org/pub/nftables/ nftables source code] and [https://www.kernel.org/ Linux source code] is definitive.
+
+The man pages contained in the above source code are excellent. In case you want to view the nft man page online:
+
+* [https://www.netfilter.org/projects/nftables/manpage.html man page at netfilter website]
+* [https://man.archlinux.org/man/nft.8 Arch man page]
+* [https://manpages.debian.org/unstable/nftables/nft.8.en.html Debian has html man pages] for every packaged release.
+* [https://www.mankier.com/8/nft mankier.com] is formatted very nicely.
+
+[http://nftables.org/documentation/index.html Netfilter documentation page]
+
+[https://wiki.archlinux.org/index.php/Nftables Arch nftables wiki]
+
+[https://wiki.debian.org/nftables Debian nftables wiki]

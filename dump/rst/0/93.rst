@@ -1,0 +1,29 @@
+.. _connection_tracking_system:
+
+Connection Tracking System
+==========================
+
+nftables uses netfilter's Connection Tracking system (often referred to as *conntrack* or *ct*) to associate network packets with connections and the states of those connections. An nftables ruleset performs `stateful firewalling <https://en.wikipedia.org/wiki/Stateful_firewall>`__ by applying policy based on whether or not packets are valid parts of tracked connections.
+
+nftables also frequently performs `network address translation <https://en.wikipedia.org/wiki/Network_address_translation>`__ using Netfilter's NAT engine, which is itself built on top of conntrack. You can `use nft to configure NAT <Performing_Network_Address_Translation_(NAT)>`__.
+
+conntrack and nftables (and NAT) are technically distinct components of `netfilter <https://www.netfilter.org/>`__. Even so, conntrack is so often used together with nftables that it's worth including an overview and references to further documentation about it here.
+
+.. _conntrack_sysfs_variables:
+
+`Conntrack sysfs variables <https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/Documentation/networking/nf_conntrack-sysctl.rst>`__
+=======================================================================================================================================================
+
+References
+==========
+
+======================================================================================================================================================================================================== ===========================================================================================================================================================================================================================================================================
+Reference                                                                                                                                                                                                Description
+======================================================================================================================================================================================================== ===========================================================================================================================================================================================================================================================================
+`Netfilter's Connection Tracking System, Pablo Neira Ayuso, ;login: Vol. 31 No. 3, 2006 <http://people.netfilter.org/pablo/docs/login.pdf>`__                                                            Connection Tracking design and implementation details.
+`Netfilter Connection Tracking and NAT Implementation, Magnus Boye, Aalto University School of Electrical Engineering, 2012 <https://wiki.aalto.fi/download/attachments/69901948/netfilter-paper.pdf>`__ More details of conntrack internals. Also delves into netfilter NAT and some of its potential vulnerabilities.
+`conntrack-tools documentation <http://conntrack-tools.netfilter.org/support.html>`__                                                                                                                    | The *conntrack* command line tool lets you inspect and maintain currently tracked connections. The *conntrackd* daemon adds support for userspace connection tracking helpers for additional L7 protocols, including DHCPv6, MDNS, SLP, SSDP, RPC, NFSv3, and Oracle TNS.
+                                                                                                                                                                                                         | **Note**: Unfortunately it seems the online documentation here is not kept up to date. See Debian man pages below for more recent documentation.
+`Debian man conntrack <https://manpages.debian.org/unstable/conntrack/conntrack.8.en.html>`__ `Debian man conntrackd <https://manpages.debian.org/unstable/conntrackd/conntrackd.8.en.html>`__           Recent man pages for conntrack-tools, courtesy of Debian.
+`The state machine, Ch. 7 of Oskar Andreasson's Iptables Tutorial <https://www.frozentux.net/iptables-tutorial/iptables-tutorial.html#STATEMACHINE>`__                                                   Detailed introduction to conntrack, albeit using legacy iptables and /proc/net/ip_conntrack (now replaced by nftables and *conntrack* command, respectively).
+======================================================================================================================================================================================================== ===========================================================================================================================================================================================================================================================================

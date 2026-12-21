@@ -1,0 +1,7 @@
+= Template:No =
+
+<noinclude>{| class="wikitable"
+|-
+|</noinclude>style="background:#F99;vertical-align:middle;text-align:{{{align|center}}};{{{style|}}}" class="table-no"|{{{1|No}}}<noinclude>
+|}
+</noinclude>

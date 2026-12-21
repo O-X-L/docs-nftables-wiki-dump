@@ -1,0 +1,11 @@
+.. _talksimple_ruleset_for_a_server:
+
+Talk:Simple ruleset for a server
+================================
+
+.. _ping_flood_from_single_ip_address_not_rate_limited_by_this_ruleset:
+
+Ping flood from single IP address not rate-limited by this ruleset
+------------------------------------------------------------------
+
+As `reported <https://marc.info/?t=165710014500005&r=1&w=2>`__ in the netfilter mailing list, if the ping rules in inbound_ipv4 and inbound_ipv6 are uncommented, the ct accept rule in the inbound chain accepts all pings from a single IP address, regardless of the rate limit in the ping rules. If ping floods from a single IP address are of concern in your installation, you will need to modify this ruleset. One way to do so is suggested in the linked mailing list thread.

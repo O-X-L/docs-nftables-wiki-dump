@@ -1,0 +1,221 @@
+.. _matching_packet_metainformation:
+
+Matching packet metainformation
+===============================
+
+The meta selectors allows you to match -- `and in some cases, set <Setting_packet_metainformation>`__ -- packet metainformation. That is, information the local host has about the packet (such as how / when it was received) that is not necessarily carried in the packet itself.
+
+.. _matching_by_packet_info:
+
+Matching by packet info
+=======================
+
+The following *meta* selectors match packets by information carried by the packet itself:
+
++------------------------------+
+| *meta* Packet Info Selectors |
++==============================+
+| Keyword                      |
++------------------------------+
+| *pkttype*                    |
++------------------------------+
+| *length*                     |
++------------------------------+
+| *protocol*                   |
++------------------------------+
+| *nfproto*                    |
++------------------------------+
+| *l4proto*                    |
++------------------------------+
+
+.. _matching_by_interface:
+
+Matching by interface
+=====================
+
+The following *meta* selectors match packets based on incoming or outgoing interfaces:
+
++----------------------------+
+| *meta* Interface Selectors |
++============================+
+| Keyword                    |
++----------------------------+
+| *iif*                      |
++----------------------------+
+| *iifname*                  |
++----------------------------+
+| *iiftype*                  |
++----------------------------+
+| *iifkind*                  |
++----------------------------+
+| *iifgroup*                 |
++----------------------------+
+| *oif*                      |
++----------------------------+
+| *oifname*                  |
++----------------------------+
+| *oiftype*                  |
++----------------------------+
+| *oifkind*                  |
++----------------------------+
+| *oifgroup*                 |
++----------------------------+
+| *ibrname*                  |
++----------------------------+
+| *obrname*                  |
++----------------------------+
+| *ibrvproto*                |
++----------------------------+
+| *ibrpvid*                  |
++----------------------------+
+| *sdif*                     |
++----------------------------+
+| *sdifname*                 |
++----------------------------+
+
+An example rule that uses *iifname* to accept all traffic entering the loopback pseudodevice *lo*:
+
+.. code:: bash
+
+   % nft add rule filter input meta iifname lo accept
+
+.. _matching_by_packet_mark_routing_class_and_realm:
+
+Matching by packet mark, routing class and realm
+================================================
+
++----------------------------------------+
+| *meta* Packet Mark & Routing Selectors |
++========================================+
+| Keyword                                |
++----------------------------------------+
+| *mark*                                 |
++----------------------------------------+
+| *priority*                             |
++----------------------------------------+
+| *rtclassid*                            |
++----------------------------------------+
+
+You can match packets whose mark is 123 with the following rule:
+
+.. code:: bash
+
+   nft add rule filter output meta mark 123 counter
+
+-  Since nftables v0.7 you can match the packet priority, the tc classid:
+
+::
+
+   % nft add rule filter forward meta priority abcd:1234
+
+-  Packet without set priority can be matched using meta priority none
+
+::
+
+   % nft add rule filter forward meta priority none
+
+See also: `nexthop and fib selectors <Matching_routing_information>`__
+
+.. _matching_by_socket_uid_gid:
+
+Matching by socket UID / GID
+============================
+
++----------------------------+
+| *meta* UID / GID Selectors |
++============================+
+| Keyword                    |
++----------------------------+
+| *skuid*                    |
++----------------------------+
+| *skgid*                    |
++----------------------------+
+
+You can use your user name to match traffic, eg.
+
+.. code:: bash
+
+   % nft add rule filter output meta skuid pablo counter
+
+Or the 32-bits unsigned integer (UID) in case there is no entry in /etc/passwd for a given user.
+
+.. code:: bash
+
+   % nft add rule filter output meta skuid 1000 counter
+
+Let's just generate some HTTP traffic to test this rule:
+
+.. code:: bash
+
+   % wget --spider http://www.google.com
+
+Then, if you check the counters, you can verify that the packets are matching that rule.
+
+.. code:: bash
+
+   % nft list table filter
+   table ip filter {
+           chain output {
+                    type filter hook output priority 0;
+                    skuid pablo counter packets 7 bytes 510
+           }
+
+           chain input {
+                    type filter hook input priority 0;
+           }
+   }
+
+**Important**: Beware if you test this with *ping*, it is usually installed with suid so that traffic will match the root user (uid=0).
+
+.. _matching_by_time:
+
+Matching by time
+================
+
++-----------------------+
+| *meta* Time Selectors |
++=======================+
+| Keyword               |
++-----------------------+
+| *time*                |
++-----------------------+
+| *day*                 |
++-----------------------+
+| *hour*                |
++-----------------------+
+
+.. _matching_by_security_selectors:
+
+Matching by security selectors
+==============================
+
++---------------------------+
+| *meta* Security Selectors |
++===========================+
+| Keyword                   |
++---------------------------+
+| *cpu*                     |
++---------------------------+
+| *cgroup*                  |
++---------------------------+
+| *secmark*                 |
++---------------------------+
+| *ipsec*                   |
++---------------------------+
+
+.. _matching_by_miscellaneous_selectors:
+
+Matching by miscellaneous selectors
+===================================
+
+In addition to those in the above subsections, the following miscellaneous meta selectors are available:
+
++--------------------------------+
+| *meta* Miscellaneous Selectors |
++================================+
+| Keyword                        |
++--------------------------------+
+| *nftrace*                      |
++--------------------------------+
+| *random*                       |
++--------------------------------+

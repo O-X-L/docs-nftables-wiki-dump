@@ -1,0 +1,102 @@
+.. _portaldeveloperdocsset_internals:
+
+Portal:DeveloperDocs/set internals
+==================================
+
+**Disclaimer! This page is incomplete and likely to contain mistakes. Please make corrections directly, and/or send them to netfilter list. Thanks!**
+
+The nftables generalized set infrastructure includes multiple set implementations. The implementation chosen for a given set depends on required set features and operations, and on estimated element lookup time and set memory requirements.
+
+.. _available_nft_set_types:
+
+Available nft_set_types
+-----------------------
+
+============================= ======================= ========================================= ===== ============================ ============================ =================================== ======================== ================== ================== ================== ================== ==================
+*nft_set_type*                *nft_set_types[]* order *nft_set_estimate NFT_SET_CLASS\_[order]*       # Concatenated fields        # *klen* restrictions        Must specify size                   *NFT_SET_INTERVAL*       *NFT_SET_MAP*      *NFT_SET_TIMEOUT*  *NFT_SET_OBJECT*   *NFT_SET_EVAL*     Expression support
+============================= ======================= ========================================= ===== ============================ ============================ =================================== ======================== ================== ================== ================== ================== ==================
+*.lookup*                     *.space*                                                                                                                                                                                                                                                                   
+.. raw:: mediawiki            0                       *O_1*                                     *O_N*                              .. raw:: mediawiki           .. raw:: mediawiki                  .. raw:: mediawiki       .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki
+                                                                                                                                                                                                                                                                                                         
+   {{rh}}                                                                                                                             {{partial|!&#61;&nbsp;4}}    {{no|Yes}}                          {{no}}                   {{yes}}            {{no}}             {{yes}}            {{no}}             {{yes}}
+                                                                                                                                                                                                                                                                                                         
+\| *nft_set_hash_fast_type*                                                                                                                                                                                                                                                                              
+.. raw:: mediawiki            1                       *O_1*                                     *O_N*                              .. raw:: mediawiki           .. raw:: mediawiki                  .. raw:: mediawiki       .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki
+                                                                                                                                                                                                                                                                                                         
+   {{rh}}                                                                                                                             {{partial|!&#61;&nbsp;4}}    {{no|Yes}}                          {{no}}                   {{yes}}            {{no}}             {{yes}}            {{no}}             {{yes}}
+                                                                                                                                                                                                                                                                                                         
+\| *nft_set_hash_type*                                                                                                                                                                                                                                                                                   
+.. raw:: mediawiki            2                       *O_1*                                     *O_N*                              .. raw:: mediawiki           .. raw:: mediawiki                  .. raw:: mediawiki       .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki
+                                                                                                                                                                                                                                                                                                         
+   {{rh}}                                                                                                                             {{yes|<&#61;&nbsp;255}}      {{partial|If eval path updates}}    {{no}}                   {{yes}}            {{yes}}            {{yes}}            {{yes}}            {{yes}}
+                                                                                                                                                                                                                                                                                                         
+\| *nft_set_rhash_type*                                                                                                                                                                                                                                                                                  
+.. raw:: mediawiki            3                       *O_1*                                     *O_1*                              .. raw:: mediawiki           .. raw:: mediawiki                  .. raw:: mediawiki       .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki
+                                                                                                                                                                                                                                                                                                         
+   {{rh}}                                                                                                                             {{no|<&#61;&nbsp;2}}         {{yes|No}}                          {{no}}                   {{no}}             {{no}}             {{no}}             {{no}}             {{no}}
+                                                                                                                                                                                                                                                                                                         
+\| *nft_set_bitmap_type*                                                                                                                                                                                                                                                                                 
+.. raw:: mediawiki            4                       *O_LOG_N*                                 *O_N* .. raw:: mediawiki           .. raw:: mediawiki           .. raw:: mediawiki                  .. raw:: mediawiki       .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki
+                                                                                                                                                                                                                                                                                                         
+   {{rh}}                                                                                                {{partial|<&#61;&nbsp;1}}    {{yes|<&#61;&nbsp;255}}      {{yes|No}}                          {{yes}}                  {{yes}}            {{yes}}            {{yes}}            {{no}}             {{yes}}
+                                                                                                                                                                                                                                                                                                         
+\| *nft_set_rbtree_type*                                                                                                                                                                                                                                                                                 
+.. raw:: mediawiki            5                       *O_LOG_N*                                 *O_N* .. raw:: mediawiki           .. raw:: mediawiki           .. raw:: mediawiki                  .. raw:: mediawiki       .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki
+                                                                                                                                                                                                                                                                                                         
+   {{rh}}                                                                                                {{yes|>&#61;&nbsp;2}}        {{yes|<&#61;&nbsp;255}}      {{yes|No}}                          {{partial|Mandatory}}    {{yes}}            {{yes}}            {{yes}}            {{no}}             {{yes}}
+                                                                                                                                                                                                                                                                                                         
+\| *nft_set_pipapo_avx2_type*                                                                                                                                                                                                                                                                            
+.. raw:: mediawiki            6                       *O_LOG_N*                                 *O_N* .. raw:: mediawiki           .. raw:: mediawiki           .. raw:: mediawiki                  .. raw:: mediawiki       .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki .. raw:: mediawiki
+                                                                                                                                                                                                                                                                                                         
+   {{rh}}                                                                                                {{yes|>&#61;&nbsp;2}}        {{yes|<&#61;&nbsp;255}}      {{yes|No}}                          {{partial|Mandatory}}    {{yes}}            {{yes}}            {{yes}}            {{no}}             {{yes}}
+                                                                                                                                                                                                                                                                                                         
+\| *nft_set_pipapo_type*                                                                                                                                                                                                                                                                                 
+============================= ======================= ========================================= ===== ============================ ============================ =================================== ======================== ================== ================== ================== ================== ==================
+
+-  *klen* is key length in bytes.
+-  *nft_set_estimate* *.lookup* and *.space* are in terms of enum *nft_set_class*, defined in `nf_tables.h <https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/include/net/netfilter/nf_tables.h>`__:
+
+::
+
+   enum nft_set_class {
+       NFT_SET_CLASS_O_1,
+       NFT_SET_CLASS_O_LOG_N,
+       NFT_SET_CLASS_O_N,
+   };
+
+-  *nft_select_set_ops()* in `nf_tables_api.c: <https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/net/netfilter/nf_tables_api.c>`__ chooses which *nft_set_type* to use. For sets with default *performance* policy it chooses lower *.lookup*; for sets with *memory* policy it chooses lower *.space*.
+-  When choosing between two nft_set_types with the same *.lookup* and *.space*, *nft_select_set_ops()* chooses the type that appears first in *nft_set_types[]*.
+
+.. _hash_implementations:
+
+Hash implementations
+--------------------
+
+-  `nft_set_hash.c <https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/net/netfilter/nft_set_hash.c>`__
+-  `jhash.h <https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/include/linux/jhash.h>`__
+-  `rhashtable-types.h <https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/include/linux/rhashtable-types.h>`__
+-  `rhashtable.h <https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/include/linux/rhashtable.h>`__
+
+.. _bitmap_implementation:
+
+Bitmap implementation
+---------------------
+
+`nft_set_bitmap.c <https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/net/netfilter/nft_set_bitmap.c>`__ - **contains good documentation**
+
+.. _red_black_tree_implementation:
+
+`Red-black tree <https://en.wikipedia.org/wiki/Red%E2%80%93black_tree>`__ implementation
+----------------------------------------------------------------------------------------
+
+`nft_set_rbtree.c <https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/net/netfilter/nft_set_rbtree.c>`__
+
+.. _pipapo_implementations:
+
+PIPAPO implementations
+----------------------
+
+-  `nft_set_pipapo.c <https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/net/netfilter/nft_set_pipapo.c>`__ - **contains excellent documentation**
+-  `nft_set_pipapo_avx2.c <https://git.kernel.org/pub/scm/linux/kernel/git/pablo/nf-next.git/tree/net/netfilter/nft_set_pipapo_avx2.c>`__
+
+PIPAPO is loosely inspired by the `Grouper <https://www.cse.usf.edu/~ligatti/projects/grouper/>`__ network packet classification algorithm.

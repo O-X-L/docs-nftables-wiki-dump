@@ -1,0 +1,139 @@
+= Setting packet connection tracking metainformation =
+
+You can set some bits of the packet [[Connection_Tracking_System | conntrack]] metainformation, as well as [[Matching connection tracking stateful metainformation | match on it]].
+
+
+== ''notrack'' - Bypass connection tracking ==
+
+You can use the ''notrack'' statement (added in Linux kernel 4.9, nftables 0.7) to explicitly skip connection tracking for matched packets. To be effective '''your ''notrack'' rule must come before conntrack is triggered'''. You can ensure this by attaching it to a base chain with [[Netfilter_hooks | ''prerouting'' hook]] and [[Configuring_chains#Base_chain_priority | priority]] < NF_IP_PRI_CONNTRACK (-200). Using ''raw'' priority (-300) is a good choice. The following example skips incoming traffic to tcp ports 80 (http) and 443 (https):
+
+<source lang="bash">
+nft add table my_table
+nft add chain my_table prerouting { type filter hook prerouting priority -300 \; }
+nft add rule my_table prerouting tcp dport { 80, 443 } notrack
+</source>
+
+
+== ''ct helper set'' - Assign conntrack helper ==
+
+You can assign each packet a [[Conntrack_helpers|conntrack helper]].
+
+Instantiate a helper, using a named object:
+
+<source>
+table filter {
+      ct helper sip-5060 {
+             type "sip" protocol udp;
+      }
+
+      ct helper tftp-69 {
+             type "tftp" protocol udp;
+      }
+
+      ct helper ftp-standard {
+             type "ftp" protocol tcp;
+      }
+
+      chain c {
+             type filter hook prerouting priority 0;
+      }
+}
+</source>
+
+Your chain priority must be > -200, because conntrack registers at this priority.
+Otherwise, packets will not find any conntrack information (which is required
+to attach the helper).
+
+Then, from the rules:
+
+<source>
+nft add rule filter c ct state new tcp dport 21 ct helper set "ftp-standard"
+nft add rule filter c ct state new udp dport 5060 ct helper set "sip-5060"
+nft add rule filter c ct state new udp dport 69 ct helper set "tftp-69"
+</source>
+
+You can use a [[Maps | map]] to assign many helpers using a single rule:
+
+<source>
+nft add rule filter c ct state new ct helper set ip protocol . th dport map { \
+                        udp . 69 : "tftp-69", \
+                        udp . 5060 : "sip-5060", \
+                        tcp . 21 : "ftp-standard" }
+</source>
+
+which sets the helper based in the transport protocol number and the transport destination port.
+
+You need nftables >= 0.8 and the kernel >= 4.12 to use this feature.
+
+In case of a previous version of nftables, you can enable automatic assignment with:
+
+<source>
+echo 1 > /proc/sys/net/netfilter/nf_conntrack_helper
+</source>
+
+Also, with the sysctl parameter:
+
+<source>
+net.netfilter.nf_conntrack_helper = 1
+</source>
+
+
+== [[Ct_timeout|''ct timeout set'']] - Set conntrack timeout policy ==
+<br>
+<br>
+
+== [[Ct_expectation|''ct expectation set'']] - Create a conntrack expectation ==
+<br>
+<br>
+
+== ''ct mark set'' - Set conntrack mark ==
+
+Save packet nfmark in conntrack:
+<source>
+ct mark set meta mark
+</source>
+
+
+== ''ct label set'' - Set conntrack label ==
+
+[[Data_types#Conntrack_types|Conntrack labels]] are 128-bit bitfields.
+
+
+== ''ct zone set'' - Set conntrack zone ==
+
+[https://marc.info/?l=netfilter-devel&m=148612536015039&w=2 When setting the conntrack zone, it is crucial to do so '''before''' the packet gets picked up by conntrack]. The below demo ruleset uses ''ct zone set'' rules in chains with [[Netfilter_hooks#Priority_within_hook|''raw'' priority]], which accomplishes this:
+
+<source>
+table inet zone_demo {
+
+    chain PRE {
+        type filter hook prerouting priority raw;
+
+        iif eth3 ct zone set 23
+    }
+
+    chain OUT {
+        type filter hook output priority raw;
+
+        oif eth3 ct zone set 23
+    }
+}
+</source>
+
+
+== ''ct secmark set'' - Set conntrack secmark from packet secmark ==
+
+New in [https://marc.info/?l=netfilter&m=157532146917292&w=2 nftables 0.9.3], you can set a secmark on a conntrack entry from a packet secmark:
+<source>
+ct secmark set meta secmark
+</source>
+
+NOTE you cannot set the ct secmark to a constant value, you must set it from a matched packet as above.
+
+
+== ''ct event set'' - Set conntrack event ==
+
+Restrict events reported by ctnetlink:
+<source>
+ct event set new,related,destroy
+</source>

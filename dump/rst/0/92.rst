@@ -1,0 +1,4 @@
+Dictionaries
+============
+
+#. REDIRECT `Verdict Maps (vmaps) <Verdict_Maps_(vmaps)>`__

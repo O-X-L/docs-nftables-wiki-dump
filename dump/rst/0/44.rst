@@ -1,0 +1,220 @@
+.. _list_of_available_translations_via_iptables_translate_tool:
+
+List of available translations via iptables-translate tool
+==========================================================
+
+The following **matches and targets** (in alphabetic order) can be fully translated via iptables-translate tool:
+
+.. _translatable_extensions:
+
+Translatable extensions
+-----------------------
+
+Matches
+~~~~~~~
+
+xt
+^^
+
+-  addrtype
+-  ipcomp
+-  comment
+-  connlabel
+-  connmark
+-  conntrack
+-  cpu
+-  dccp
+-  devgroup
+-  dscp
+-  ecn
+-  esp
+-  helper
+-  iprange
+-  length
+-  limit
+-  mac
+-  mark
+-  owner
+-  pkttype
+-  state
+-  tcp
+-  udp
+
+ip
+^^
+
+-  ah
+-  realm
+-  ttl
+
+ip6
+^^^
+
+-  ah
+-  frag
+-  hbh
+-  hl
+-  mh
+
+Targets
+~~~~~~~
+
+.. _xt_1:
+
+xt
+^^
+
+-  CLASSIFY
+-  NFLOG
+-  NFQUEUE
+-  MARK
+-  TEE
+-  TRACE
+
+.. _ip_1:
+
+ip
+^^
+
+-  DNAT
+-  MASQUERADE
+-  REDIRECT
+-  REJECT
+-  SNAT
+
+.. _ip6_1:
+
+ip6
+^^^
+
+-  DNAT
+-  MASQUERADE
+-  REDIRECT
+-  REJECT
+-  SNAT
+
+Following **matches** and **targets** are yet to be translated:
+
+.. _partially_translatable_extensions:
+
+Partially translatable extensions
+---------------------------------
+
+.. _matches_1:
+
+Matches
+~~~~~~~
+
+.. _xt_2:
+
+xt
+^^
+
+-  multiport
+
+[Waiting for support of --ports]
+
+-  owner
+
+[Waiting for support of --socket-exists]
+
+-  sctp
+
+[Waiting for support of --chunk-types]
+
+-  time
+
+[Waiting for support of --monthdays]
+
+.. _ip_2:
+
+ip
+^^
+
+-  icmp
+
+[Waiting for support of packet types]
+
+.. _ip6_2:
+
+ip6
+^^^
+
+-  icmp6
+
+[Waiting for support of packet types]
+
+-  rt
+
+[Waiting for support of --rt-0-res, --rt-0-addrs, --rt-0-not-strict] (partial translations available)
+
+.. _targets_1:
+
+Targets
+~~~~~~~
+
+.. _xt_3:
+
+xt
+^^
+
+-  CONNMARK
+
+| [Waiting for support of --save-mark, --restore-mark, --set-mark and --set-xmark] (partial translations available)
+| If --set-mark is used you must only specify the mark.
+| If --set-xmark is used you must specify the mark and the mask.
+
+.. _ip_3:
+
+ip
+^^
+
+-  LOG
+
+[Waiting for support of log-tcp-sequence, log-tcp-options, log-ip-options, log-uid, log-macdecode] (partial translations available)
+
+.. _ip6_3:
+
+ip6
+^^^
+
+-  LOG
+
+[Waiting for support of log-tcp-sequence, log-tcp-options, log-ip-options, log-uid, log-macdecode] (partial translations available)
+
+.. _untranslatable_extensions:
+
+Untranslatable extensions
+-------------------------
+
+.. _matches_2:
+
+Matches
+~~~~~~~
+
+.. _xt_4:
+
+xt
+^^
+
+-  cgroup
+
+[Waiting for support of cgroup2 path-based in nft]
+
+-  set
+
+[Waiting for support]
+
+   Suggestions for adding support:
+
+   -  Add counters to each element of a set. A counter contains the number of packets that matched an element and the total number of bytes. There must be the option of enabling or disabling the update of counters' values at will. Also counters' values must be accesible in order to do comparisons.
+   -  Sets must include different types of elements. Sets must have support for the "nomatch" flag.
+
+`Robgc <User:Robgc>`__ (`talk <User_talk:Robgc>`__) 21:48, 21 September 2016 (CEST)
+
+.. _ip6_4:
+
+ip6
+^^^
+
+-  ipv6header

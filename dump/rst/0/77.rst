@@ -1,0 +1,39 @@
+Portal:DeveloperDocs/Contributing
+=================================
+
+Contributions are key to the success of the Netfilter project. Remember, this is community-based project. We welcome every contributor and every contributions, in any form.
+
+Keep reading this page to know more about how to get involved. We hope you join our community :-)
+
+.. _code_contributions:
+
+Code contributions
+------------------
+
+Since this is a software project, many contributions are in form of code, or related to coding.
+
+Contributions are usually made in form of **patches** (or commits) to our source code repositories. All the source code is managed using git, and can be found at `git.netfilter.org <http://git.netfilter.org/>`__.
+
+Steps are usually:
+
+#. Subscribe to mailing lists
+#. Identify your area of interest
+#. Register to our bugzilla (see `bug reporting <Portal:DeveloperDocs/Bug_reporting>`__)
+#. Set-up your `development environment <Portal:DeveloperDocs/Development_environment>`__
+#. Learn about `patch submission guidelines <Portal:DeveloperDocs/Patch_submission_guidelines>`__ and send patches!
+
+Did you know that the Netfilter project has a great track of participating in internship programs? Check more info about `the mentorship programs <Portal:DeveloperDocs/Mentorship_programs>`__.
+
+.. _non_coding_contributions:
+
+Non-coding contributions
+------------------------
+
+Non-coding contributions are those that don't involve writing code, knowing a specify programming language or even about our technology!
+
+We love people who can help us with:
+
+-  Documentation: technical about our technologies and generic, about licensing, community engagement, social aspects and so on.
+-  Infrastructure: managing our servers, websites, mailing lists, wikis, etc.
+-  Organization: we always require help with logos, `workshop <Portal:DeveloperDocs/Netfilter_workshop>`__ planning and organization, etc.
+-  Donations: hardware donations, hosting/housing space, bandwidth and so on.

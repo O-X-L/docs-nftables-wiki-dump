@@ -1,0 +1,420 @@
+= Matching packet metainformation =
+
+The meta selectors allows you to match -- [[Setting_packet_metainformation |and in some cases, set]] -- packet metainformation. That is, information the local host has about the packet (such as how / when it was received) that is not necessarily carried in the packet itself.
+
+= Matching by packet info =
+
+The following ''meta'' selectors match packets by information carried by the packet itself:
+
+{| class="wikitable"
+!colspan="5"|''meta'' Packet Info Selectors
+|- style="vertical-align:bottom;"
+! Keyword
+! [[Setting_packet_metainformation |Settable]]
+! style="text-align:left;" | Description
+! style="text-align:left;" | [[Data_types|Data Type]]
+! style="text-align:left;" | Notes
+
+|- style="vertical-align:top;"
+| ''pkttype''
+| [[Setting_packet_metainformation |Y]]
+| packet type (''unicast'', ''broadcast'', ''multicast'', ''other'')
+| pkt_type
+|
+
+|- style="vertical-align:top;"
+| ''length''
+|
+| packet length in bytes
+| integer (32 bit)
+|
+
+|- style="vertical-align:top;"
+| ''protocol''
+|
+| packet protocol / EtherType protocol value
+| ether_type
+| as in skb->protocol
+
+|- style="vertical-align:top;"
+| ''nfproto''
+|
+| netfilter packet protocol family
+| integer (32 bit)
+| like ipv4, ipv6, etc...; useful only in inet table
+
+|- style="vertical-align:top;"
+| ''l4proto''
+|
+| layer 4 protocol
+| integer (8 bit)
+| like tcp, udp, etc...; skips ipv6 extension headers
+
+|}
+
+= Matching by interface =
+
+The following ''meta'' selectors match packets based on incoming or outgoing interfaces:
+
+{| class="wikitable"
+!colspan="5"|''meta'' Interface Selectors
+|- style="vertical-align:bottom;"
+! Keyword
+! [[Setting_packet_metainformation |Settable]]
+! style="text-align:left;" | Description
+! style="text-align:left;" | [[Data_types|Data Type]]
+! style="text-align:left;" | Notes
+
+|- style="vertical-align:top;"
+| ''iif''
+|
+| input interface index
+| iface_index
+| Faster than ''iifname'' as it only has to compare a 32-bit unsigned integer instead of a string.
+The interface index is dynamically allocated, so don't use this for interfaces that are dynamically created and destroyed, eg. ''ppp0''.
+
+|- style="vertical-align:top;"
+| ''iifname''
+|
+| input interface name
+| ifname
+|
+
+|- style="vertical-align:top;"
+| ''iiftype''
+|
+| input interface type
+| iface_type
+|
+
+|- style="vertical-align:top;"
+| ''iifkind''
+|
+| input interface kind name
+| ifkind
+|
+
+|- style="vertical-align:top;"
+| ''iifgroup''
+|
+| input interface group
+| devgroup
+|
+
+|- style="vertical-align:top;"
+| ''oif''
+|
+| output interface index
+| iface_index
+| Faster than ''oifname'' as it only has to compare a 32-bit unsigned integer instead of a string.
+The interface index is dynamically allocated, so don't use this for interfaces that are dynamically created and destroyed, eg. ''ppp0''.
+
+|- style="vertical-align:top;"
+| ''oifname''
+|
+| output interface name
+| ifname
+|
+
+|- style="vertical-align:top;"
+| ''oiftype''
+|
+| output interface type
+| iface_type
+|
+
+|- style="vertical-align:top;"
+| ''oifkind''
+|
+| output interface kind name
+| ifkind
+|
+
+|- style="vertical-align:top;"
+| ''oifgroup''
+|
+| output interface group
+| devgroup
+|
+
+|- style="vertical-align:top;"
+| ''ibrname''
+|
+| input bridge interface name
+| ifname
+| equivalent to obsolete ''ibriport'' keyword
+
+|- style="vertical-align:top;"
+| ''obrname''
+|
+| output bridge interface name
+| ifname
+|equivalent to obsolete ''oibriport'' keyword
+
+|- style="vertical-align:top;"
+| ''ibrvproto''
+|
+| input bridge vlan protocol
+| ether_type
+| 
+
+|- style="vertical-align:top;"
+| ''ibrpvid''
+|
+| input bridge port pvid
+| integer (16&nbsp;bit)
+| 
+
+|- style="vertical-align:top;"
+| ''sdif''
+| 
+| slave device interface index
+| integer
+| 
+
+|- style="vertical-align:top;"
+| ''sdifname''
+|
+| slave device interface name
+| ifname
+| 
+
+|}
+
+An example rule that uses ''iifname'' to accept all traffic entering the loopback pseudodevice ''lo'':
+
+<source lang="bash">
+% nft add rule filter input meta iifname lo accept
+</source>
+
+= Matching by packet mark, routing class and realm =
+
+{| class="wikitable"
+!colspan="5"|''meta'' Packet Mark & Routing Selectors
+|- style="vertical-align:bottom;"
+! Keyword
+! [[Setting_packet_metainformation |Settable]]
+! style="text-align:left;" | Description
+! style="text-align:left;" | [[Data_types|Data Type]]
+! style="text-align:left;" | Notes
+
+|- style="vertical-align:top;"
+| ''mark''
+| [[Setting_packet_metainformation |Y]]
+| packet mark
+| mark
+|
+
+|- style="vertical-align:top;"
+| ''priority''
+| [[Setting_packet_metainformation |Y]]
+| tc packet priority
+| tc_handle
+| [[Classification_to_tc_structure_example |detailed usage example]]
+
+|- style="vertical-align:top;"
+| ''rtclassid''
+|
+| routing realm
+| realm
+| Routing realm references:
+<ul>
+<li>[http://linux-ip.net/gl/ip-cref/ip-cref-node172.html linux-ip.net]
+<li>[http://www.policyrouting.org/PolicyRoutingBook/ONLINE/CH07.web.html policyrouting.org]
+</ul>
+
+|}
+
+You can match packets whose mark is 123 with the following rule:
+
+<source lang="bash">
+nft add rule filter output meta mark 123 counter
+</source>
+
+* Since nftables v0.7 you can match the packet priority, the tc classid:
+
+<source>
+% nft add rule filter forward meta priority abcd:1234
+</source>
+
+* Packet without set priority can be matched using meta priority none
+<source>
+% nft add rule filter forward meta priority none
+</source>
+
+See also: [[Matching routing information|''nexthop'' and ''fib'' selectors]]
+
+
+= Matching by socket UID / GID =
+
+{| class="wikitable"
+!colspan="5"|''meta'' UID / GID Selectors
+|- style="vertical-align:bottom;"
+! Keyword
+! [[Setting_packet_metainformation |Settable]]
+! style="text-align:left;" | Description
+! style="text-align:left;" | [[Data_types|Data Type]]
+! style="text-align:left;" | Notes
+
+|- style="vertical-align:top;"
+| ''skuid''
+|
+| UID associated with originating socket
+| uid
+|
+
+|- style="vertical-align:top;"
+| ''skgid''
+|
+| GID associated with originating socket
+| gid
+|
+
+|}
+
+You can use your user name to match traffic, eg.
+
+<source lang="bash">
+% nft add rule filter output meta skuid pablo counter
+</source>
+
+Or the 32-bits unsigned integer (UID) in case there is no entry in /etc/passwd for a given user.
+
+<source lang="bash">
+% nft add rule filter output meta skuid 1000 counter
+</source>
+
+Let's just generate some HTTP traffic to test this rule:
+
+<source lang="bash">
+% wget --spider http://www.google.com
+</source>
+
+Then, if you check the counters, you can verify that the packets are matching that rule.
+
+<source lang="bash">
+% nft list table filter
+table ip filter {
+        chain output {
+                 type filter hook output priority 0;
+                 skuid pablo counter packets 7 bytes 510
+        }
+
+        chain input {
+                 type filter hook input priority 0;
+        }
+}
+</source>
+
+'''Important''': Beware if you test this with ''ping'', it is usually installed with suid so that traffic will match the root user (uid=0).
+
+
+= Matching by time =
+
+{| class="wikitable"
+!colspan="5"|''meta'' Time Selectors
+|- style="vertical-align:bottom;"
+! Keyword
+! [[Setting_packet_metainformation |Settable]]
+! style="text-align:left;" | Description
+! style="text-align:left;" | [[Data_types|Data Type]]
+! style="text-align:left;" | Notes
+
+|- style="vertical-align:top;"
+| ''time''
+|
+| timestamp of packet reception
+| time
+| Can specify as:
+* integer: ns since epoch, or
+* string: date in ISO format.
+
+|- style="vertical-align:top;"
+| ''day''
+|
+| day of week
+| day
+| Can specify as:
+* integer: 0 = Sunday to 6 = Saturday, or
+* case-insensitive string: "Monday", "tuesday", etc. Unique abbreviations also work: "fri", "Sat". 
+
+|- style="vertical-align:top;"
+| ''hour''
+|
+| hour of day
+| hour
+| 24-hour "HH:MM:SS", with seconds optional.
+
+|}
+
+
+= Matching by security selectors =
+
+{| class="wikitable"
+!colspan="5"|''meta'' Security Selectors
+|- style="vertical-align:bottom;"
+! Keyword
+! [[Setting_packet_metainformation |Settable]]
+! style="text-align:left;" | Description
+! style="text-align:left;" | [[Data_types|Data Type]]
+! style="text-align:left;" | Notes
+
+|- style="vertical-align:top;"
+| ''cpu''
+|
+| CPU number processing the packet
+| integer (32 bit)
+|
+
+|- style="vertical-align:top;"
+| ''cgroup''
+|
+| socket control group ID
+| integer (32 bit)
+|
+
+|- style="vertical-align:top;"
+| ''secmark''
+| [[Setting_packet_metainformation |Y]]
+| packet secmark
+| integer (32 bit)
+|
+
+|- style="vertical-align:top;"
+| ''ipsec''
+|
+| true if packet was ipsec encrypted
+| boolean (1 bit)
+| equivalent to obsolete ''secpath'' keyword
+
+|}
+
+
+= Matching by miscellaneous selectors =
+
+In addition to those in the above subsections, the following miscellaneous meta selectors are available:
+
+{| class="wikitable"
+!colspan="5"|''meta'' Miscellaneous Selectors
+|- style="vertical-align:bottom;"
+! Keyword
+! [[Setting_packet_metainformation |Settable]]
+! style="text-align:left;" | Description
+! style="text-align:left;" | [[Data_types|Data Type]]
+! style="text-align:left;" | Notes
+
+|- style="vertical-align:top;"
+| ''nftrace''
+| [[Setting_packet_metainformation |Y]]
+| [[Ruleset_debug/tracing|nftrace debugging]] bit
+| boolean (1 bit)
+|
+
+|- style="vertical-align:top;"
+| ''random''
+|
+| pseudo-random number
+| integer (32 bit)
+| 
+
+|}
